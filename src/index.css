@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ivory: #FAF7F0;
+    --cream: #F3EBDD;
+    --sand: #EADBC8;
+    --peach: #F4C9A8;
+    --apricot: #F7D9BE;
+    --terracotta: #C8795B;
+    --terracotta-bright: #E06E43;
+    --sage: #A8B5A0;
+    --sage-soft: #DCE3D5;
+    --olive: #39483C;
+    --olive-dark: #2A362C;
+    --charcoal: #33312E;
+    --warm-muted: #6E675F;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--ivory);
+    color: var(--charcoal);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ss-surface {
+    background: linear-gradient(145deg, rgba(255, 252, 246, 0.92), rgba(243, 235, 221, 0.88));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 14px 40px -12px rgba(72, 54, 38, 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  .ss-peach-glow {
+    background:
+      radial-gradient(circle at 82% 24%, rgba(244, 201, 168, 0.78) 0%, rgba(244, 201, 168, 0.15) 45%, transparent 72%),
+      radial-gradient(circle at 18% 12%, rgba(255, 249, 239, 0.95) 0%, transparent 55%),
+      linear-gradient(135deg, #FAF7F0 0%, #F5E8D7 55%, #F2D7BF 100%);
+  }
+
+  .ss-sage-card {
+    background: linear-gradient(135deg, #DCE3D5 0%, #C7D3BF 55%, #EFE5D4 100%);
+  }
+
+  .ss-btn-olive {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-olive px-6 py-3 text-sm font-semibold text-ivory shadow-warm-sm transition-all duration-200 hover:bg-olive-dark hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .ss-btn-cream {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ivory/90 border border-sand px-6 py-3 text-sm font-semibold text-charcoal shadow-warm-sm transition-all duration-200 hover:bg-cream hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .ss-btn-emergency {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta-bright px-5 py-2.5 text-sm font-semibold text-white shadow-warm-sm transition-all duration-200 hover:bg-terracotta hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .ss-input {
+    @apply w-full rounded-2xl border border-sand/90 bg-ivory/90 px-4 py-3 text-sm text-charcoal placeholder:text-warm-muted/70 transition focus:border-olive focus:bg-white focus:outline-none;
+  }
+}
+
+/* Warm Leaflet map harmony */
+.leaflet-container {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #F3EBDD;
+}
+
+.ss-map-tiles {
+  filter: sepia(18%) saturate(85%) hue-rotate(-8deg) brightness(102%) contrast(95%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
